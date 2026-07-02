@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Website Finder</title>
+    <meta
+      name="description"
+      content="Search by website purpose and get the best five websites instantly."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Cormorant+Garamond:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div class="hero__copy">
+          <span class="eyebrow">Purpose-to-site search</span>
+          <h1>Find the best websites for any task.</h1>
+          <p>
+            Type what you want to do, like converting PNG to JPG, and get the top
+            five websites that match the purpose.
+          </p>
+
+          <form class="search-panel" id="searchForm">
+            <label class="sr-only" for="query">Website purpose</label>
+            <div class="search-panel__row">
+              <input
+                id="query"
+                name="query"
+                type="text"
+                placeholder="Try: convert PNG to JPG, compress PDF, remove background..."
+                autocomplete="off"
+              />
+              <button type="submit">Search</button>
+            </div>
+            <div class="chips" aria-label="Quick examples">
+              <button type="button" class="chip">convert png to jpg</button>
+              <button type="button" class="chip">compress a pdf</button>
+              <button type="button" class="chip">remove image background</button>
+              <button type="button" class="chip">generate ai logos</button>
+            </div>
+          </form>
+        </div>
+
+        <aside class="hero__card">
+          <div class="card-glow"></div>
+          <div class="stat">
+            <span>Live results</span>
+            <strong>Top 5 websites</strong>
+          </div>
+          <p>
+            A clean, fast interface with a built-in search API and elegant result
+            cards.
+          </p>
+          <ul>
+            <li>Beautiful glass UI</li>
+            <li>Real web results</li>
+            <li>One-click open links</li>
+          </ul>
+        </aside>
+      </section>
+
+      <section class="results-wrap">
+        <div class="results-head">
+          <div>
+            <span class="results-label">Results</span>
+            <h2 id="resultsTitle">Start by searching a purpose.</h2>
+          </div>
+          <div class="status" id="status">Ready</div>
+        </div>
+
+        <div class="loading" id="loading" hidden>
+          <span></span>
+          <p>Finding the best matches...</p>
+        </div>
+
+        <div class="error" id="error" hidden></div>
+        <div class="results-grid" id="results"></div>
+      </section>
+    </main>
+
+    <template id="resultTemplate">
+      <article class="result-card">
+        <div class="result-card__top">
+          <span class="rank"></span>
+          <span class="badge">Recommended</span>
+        </div>
+        <h3></h3>
+        <p class="snippet"></p>
+        <a target="_blank" rel="noreferrer">Open website</a>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>

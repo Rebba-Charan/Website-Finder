@@ -1,0 +1,17 @@
+{
+  "name": "website-finder",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A polished purpose-based website finder with a live search API.",
+  "keywords": [
+    "website finder",
+    "search",
+    "vanilla javascript",
+    "nodejs",
+    "productivity"
+  ],
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
